@@ -236,16 +236,37 @@
 
 .tableWrap {
   overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
   border: 1.5px solid var(--line);
   border-radius: var(--radius);
   background: var(--surface);
   box-shadow: var(--shadow);
+  position: relative;
 }
 .mtable {
   width: 100%;
   border-collapse: collapse;
   font-size: 14.5px;
   min-width: 560px;
+}
+.wideTable {
+  min-width: max-content;
+}
+.wideTable th,
+.wideTable td {
+  white-space: nowrap;
+  padding: 13px 14px;
+  font-size: 13px;
+}
+.wideTable thead th {
+  font-size: 11px;
+}
+.scrollHint {
+  display: block;
+  text-align: center;
+  font-size: 12px;
+  color: var(--ink-faint);
+  padding: 6px 0 2px;
 }
 .mtable th,
 .mtable td {
@@ -386,6 +407,9 @@
   .noPrint {
     display: none !important;
   }
+  .scrollHint {
+    display: none !important;
+  }
   .doc {
     max-width: none;
     padding: 0;
@@ -394,5 +418,21 @@
     box-shadow: none;
     -webkit-print-color-adjust: exact;
     print-color-adjust: exact;
+  }
+  .tableWrap {
+    overflow: visible;
+  }
+  .wideTable {
+    font-size: 10px;
+    min-width: 100%;
+  }
+  .wideTable th,
+  .wideTable td {
+    padding: 6px 5px;
+    font-size: 10px;
+    white-space: normal;
+  }
+  .wideTable thead th {
+    font-size: 9px;
   }
 }

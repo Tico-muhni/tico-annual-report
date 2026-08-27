@@ -273,8 +273,11 @@ export default function MortgageReportView({
               {comparison.asOfDate ? `נכון ל-${comparison.asOfDate}` : "השוואה בלבד, לצורך התייחסות בשיחה"}
             </div>
           </div>
+          {comparison.scenarios.length > 4 && (
+            <div className={styles.scrollHint}>← גלול לצפייה בכל התרחישים →</div>
+          )}
           <div className={styles.tableWrap}>
-            <table className={styles.mtable}>
+            <table className={`${styles.mtable} ${comparison.scenarios.length > 4 ? styles.wideTable : ""}`}>
               <thead>
                 <tr>
                   <th>נתון</th>
