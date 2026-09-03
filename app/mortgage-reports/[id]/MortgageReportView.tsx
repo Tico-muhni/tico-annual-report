@@ -342,15 +342,10 @@ export default function MortgageReportView({
       )}
 
       <div className={styles.closing}>
-        <p>נמשיך לעקוב אחרי המשכנתה שלכם ולבדוק מדי שנה איך היא עומדת מול השוק. אם תרצו לרדת לפרטים — אני כאן לשיחה.</p>
         <div className={styles.signoff}>
           צ&apos;יקו זוויבל
           <span>אדריכל המשכנתאות</span>
         </div>
-      </div>
-
-      <div className={styles.disclaimer}>
-        * הנתונים מבוססים על מסמכי אישור עקרוני ויתרת סילוק שהוזנו על ידי היועץ. אינם מהווים ייעוץ פיננסי או אסמכתא לסילוק ההלוואה.
       </div>
     </div>
   );
