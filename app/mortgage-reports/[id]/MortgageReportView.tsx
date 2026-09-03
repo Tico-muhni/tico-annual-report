@@ -273,8 +273,11 @@ export default function MortgageReportView({
               {comparison.asOfDate ? `נכון ל-${comparison.asOfDate}` : "השוואה בלבד, לצורך התייחסות בשיחה"}
             </div>
           </div>
+          {comparison.scenarios.length > 4 && (
+            <div className={styles.scrollHint}>← גלול לצפייה בכל התרחישים →</div>
+          )}
           <div className={styles.tableWrap}>
-            <table className={styles.mtable}>
+            <table className={`${styles.mtable} ${comparison.scenarios.length > 4 ? styles.wideTable : ""}`}>
               <thead>
                 <tr>
                   <th>נתון</th>
@@ -339,15 +342,10 @@ export default function MortgageReportView({
       )}
 
       <div className={styles.closing}>
-        <p>נמשיך לעקוב אחרי המשכנתה שלכם ולבדוק מדי שנה איך היא עומדת מול השוק. אם תרצו לרדת לפרטים — אני כאן לשיחה.</p>
         <div className={styles.signoff}>
           צ&apos;יקו זוויבל
           <span>אדריכל המשכנתאות</span>
         </div>
-      </div>
-
-      <div className={styles.disclaimer}>
-        * הנתונים מבוססים על מסמכי אישור עקרוני ויתרת סילוק שהוזנו על ידי היועץ. אינם מהווים ייעוץ פיננסי או אסמכתא לסילוק ההלוואה.
       </div>
     </div>
   );
